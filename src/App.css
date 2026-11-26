@@ -1,0 +1,714 @@
+:root {
+  --color-canvas-mist: #f6f8f7;
+  --color-ink-black: #000000;
+  --color-carbon: #0f0e12;
+  --color-steel-gray: #e5e5e5;
+  --color-graphite: #b2b2b2;
+  --color-amber: #f0a000;
+  --color-link-blue: #0071bb;
+
+  --font-te: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --page-max-width: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  user-select: none;
+}
+
+body {
+  background-color: var(--color-canvas-mist);
+  color: var(--color-ink-black);
+  font-family: var(--font-te);
+  font-weight: 100;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+  overflow-x: hidden;
+}
+
+.te-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-canvas-mist);
+}
+
+/* Top Navigation Bar (~66px tall, 1px #e5e5e5 bottom hairline) */
+.te-topbar {
+  width: 100%;
+  height: 66px;
+  background: var(--color-canvas-mist);
+  border-bottom: 1px solid var(--color-steel-gray);
+  display: flex;
+  align-items: center;
+}
+
+.te-topbar-inner {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 33px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.te-wordmark {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--color-ink-black);
+  letter-spacing: -0.02em;
+}
+
+.te-nav-items {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.te-nav-entry {
+  background: transparent;
+  border: none;
+  color: var(--color-ink-black);
+  font-family: var(--font-te);
+  font-size: 13px;
+  font-weight: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+}
+
+.te-nav-entry.active {
+  border-bottom: 1px solid var(--color-ink-black);
+}
+
+.te-nav-entry:hover {
+  color: var(--color-link-blue);
+}
+
+/* Main Centered Container */
+.te-container {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 33px;
+}
+
+/* Specification Header (te-40 heading at 40px weight 300) */
+.te-spec-header {
+  padding-top: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-steel-gray);
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 33px;
+  align-items: end;
+}
+
+.te-h1 {
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.11;
+  color: var(--color-ink-black);
+  margin-top: 6px;
+}
+
+.te-caption-muted {
+  font-size: 13px;
+  font-weight: 100;
+  color: #555555;
+}
+
+.te-body {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--color-ink-black);
+  margin-top: 4px;
+}
+
+.te-link-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-top: 6px;
+  font-family: var(--font-te);
+  font-size: 13px;
+  font-weight: 100;
+  color: var(--color-link-blue);
+  cursor: pointer;
+  text-align: left;
+}
+
+.te-link-btn:hover {
+  text-decoration: underline;
+}
+
+/* 3-Column Ruled Control Matrix */
+.te-control-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--color-steel-gray);
+}
+
+.te-grid-cell {
+  padding: 18px 22px 18px 0;
+  border-right: 1px solid var(--color-steel-gray);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.te-grid-cell:nth-child(2) {
+  padding-left: 22px;
+}
+
+.te-grid-cell.te-cell-last {
+  padding-left: 22px;
+  padding-right: 0;
+  border-right: none;
+}
+
+.te-label {
+  font-size: 13px;
+  font-weight: 100;
+  color: var(--color-ink-black);
+}
+
+.te-select,
+.te-input {
+  width: 100%;
+  background: #ffffff;
+  color: var(--color-ink-black);
+  border: 1px solid var(--color-ink-black);
+  font-family: var(--font-te);
+  font-size: 13px;
+  font-weight: 300;
+  padding: 6px 10px;
+  outline: none;
+}
+
+.te-num-input {
+  width: 72px;
+}
+
+.te-btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.te-btn {
+  flex: 1;
+  background: #ffffff;
+  color: var(--color-ink-black);
+  border: 1px solid var(--color-ink-black);
+  font-family: var(--font-te);
+  font-size: 13px;
+  font-weight: 300;
+  padding: 6px 10px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.te-btn:hover:not(:disabled) {
+  background: var(--color-steel-gray);
+}
+
+.te-btn:disabled {
+  border-color: var(--color-graphite);
+  color: var(--color-graphite);
+  cursor: not-allowed;
+}
+
+.te-btn-solid {
+  background: var(--color-ink-black);
+  color: var(--color-canvas-mist);
+}
+
+.te-btn-solid:hover:not(:disabled) {
+  background: #222222;
+}
+
+.te-inline-pair {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.te-mini-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.te-hint {
+  font-size: 13px;
+  font-weight: 100;
+  color: #555555;
+  line-height: 1.4;
+}
+
+/* Flat Hairline Range Input */
+.te-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1px;
+  background: var(--color-ink-black);
+  outline: none;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+.te-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  background: var(--color-ink-black);
+  cursor: pointer;
+}
+
+/* Full-Bleed Dark Carbon (#0f0e12) Hero Vitrine Band */
+.te-carbon-band {
+  width: 100%;
+  background: var(--color-carbon);
+  color: var(--color-canvas-mist);
+  padding: 28px 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.te-carbon-inner {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 33px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.te-vitrine-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #232229;
+  font-size: 13px;
+  font-weight: 100;
+  color: var(--color-graphite);
+}
+
+.te-stage-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  flex: 1;
+  align-items: stretch;
+}
+
+.te-stage-layout.with-trace {
+  grid-template-columns: 1fr 310px;
+}
+
+.te-svg-box {
+  width: 100%;
+  height: 430px;
+  border: 1px solid #232229;
+  display: block;
+  overflow: hidden;
+}
+
+.te-svg-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.te-svg-box.mode-add-node {
+  cursor: crosshair;
+}
+
+.te-node-pad {
+  cursor: grab;
+  pointer-events: all;
+}
+
+.te-node-pad:active {
+  cursor: grabbing;
+}
+
+.te-clickable {
+  cursor: pointer;
+  pointer-events: all;
+}
+
+/* Right Trace Panel inside Carbon Vitrine */
+.te-trace-panel {
+  border: 1px solid #232229;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.te-trace-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.te-inverted-label {
+  font-size: 13px;
+  font-weight: 100;
+  color: var(--color-graphite);
+}
+
+.te-inverted-muted {
+  font-size: 13px;
+  font-weight: 100;
+  color: #6e6d75;
+}
+
+.te-code-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #232229;
+}
+
+.te-code-line {
+  display: flex;
+  gap: 10px;
+  padding: 5px 6px;
+  font-size: 13px;
+  font-weight: 100;
+  color: var(--color-graphite);
+  border-bottom: 1px solid #1b1a20;
+}
+
+.te-code-line.active {
+  background: var(--color-amber);
+  color: var(--color-ink-black);
+  font-weight: 300;
+}
+
+.te-ln {
+  opacity: 0.6;
+}
+
+.te-buffer-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.te-buffer-cell {
+  border: 1px solid #3a3942;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--color-canvas-mist);
+}
+
+.te-legend-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 100;
+  color: var(--color-graphite);
+}
+
+.te-amber-text {
+  color: var(--color-amber);
+}
+
+.te-vitrine-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-top: 8px;
+}
+
+/* Rationed Amber Warning Strip */
+.te-warning-strip {
+  background: var(--color-amber);
+  color: var(--color-ink-black);
+  font-size: 13px;
+  font-weight: 300;
+  padding: 4px 12px;
+}
+
+/* Benchmark Matrix inside Carbon Vitrine */
+.te-benchmark-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.te-verdict-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #232229;
+}
+
+.te-verdict-main {
+  font-size: 19px;
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--color-canvas-mist);
+  margin-top: 6px;
+}
+
+.te-admissibility-tag {
+  border: 1px solid var(--color-canvas-mist);
+  color: var(--color-canvas-mist);
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 100;
+}
+
+.te-admissibility-tag.warn {
+  background: var(--color-amber);
+  border-color: var(--color-amber);
+  color: var(--color-ink-black);
+  font-weight: 300;
+}
+
+.te-verdict-notes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 100;
+  color: var(--color-graphite);
+}
+
+.te-bench-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #232229;
+  border-left: 1px solid #232229;
+}
+
+.te-bench-tile {
+  padding: 15px;
+  border-right: 1px solid #232229;
+  border-bottom: 1px solid #232229;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.te-bench-tile:hover {
+  background: #16151b;
+}
+
+.te-bench-tile.winner {
+  border: 1px solid var(--color-canvas-mist);
+}
+
+.te-tile-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 19px;
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--color-canvas-mist);
+}
+
+.te-status-opt {
+  font-size: 13px;
+  font-weight: 100;
+  color: var(--color-canvas-mist);
+}
+
+.te-tile-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 100;
+  color: var(--color-graphite);
+}
+
+.te-meter-track {
+  width: 100%;
+  height: 2px;
+  background: #232229;
+}
+
+.te-meter-fill {
+  height: 100%;
+}
+
+.te-meter-fill.opt {
+  background: var(--color-canvas-mist);
+}
+
+.te-meter-fill.warn {
+  background: var(--color-amber);
+}
+
+.te-tile-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 100;
+  color: var(--color-graphite);
+}
+
+.te-tile-link {
+  color: var(--color-link-blue);
+}
+
+/* Footer Block — full-bleed #0f0e12 Carbon surface, 33px vertical padding */
+.te-footer {
+  width: 100%;
+  background: var(--color-carbon);
+  border-top: 1px solid #232229;
+  padding: 33px 0;
+  color: var(--color-canvas-mist);
+  font-size: 13px;
+  font-weight: 100;
+}
+
+.te-footer-inner {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 33px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* Responsive Mobile Breakpoint */
+@media (max-width: 900px) {
+  .te-topbar-inner,
+  .te-container,
+  .te-carbon-inner,
+  .te-footer-inner {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .te-spec-header,
+  .te-control-grid,
+  .te-stage-layout.with-trace,
+  .te-bench-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .te-grid-cell,
+  .te-grid-cell:nth-child(2),
+  .te-grid-cell.te-cell-last {
+    padding: 15px 0;
+    border-right: none;
+    border-bottom: 1px solid var(--color-steel-gray);
+  }
+
+  .te-h1 {
+    font-size: 26px;
+  }
+}
+/* 2D Maze & Terrain Game Matrix */
+.te-maze-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.te-maze-grid-container {
+  display: grid;
+  grid-template-columns: repeat(35, 1fr);
+  grid-template-rows: repeat(19, 1fr);
+  width: 100%;
+  height: 440px;
+  border-top: 1px solid #232229;
+  border-left: 1px solid #232229;
+  background: #0f0e12;
+}
+
+.mz-cell {
+  border-right: 1px solid #1b1a20;
+  border-bottom: 1px solid #1b1a20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 300;
+  color: #6e6d75;
+  cursor: crosshair;
+}
+
+.mz-cell.mz-wall {
+  background: #3a3942;
+}
+
+.mz-cell.mz-mud {
+  background: #1d1a14;
+  color: #f0a000;
+}
+
+.mz-cell.mz-visited {
+  background: #18171e;
+}
+
+.mz-cell.mz-frontier {
+  background: #26252f;
+  outline: 1px solid #b2b2b2;
+  outline-offset: -1px;
+}
+
+.mz-cell.mz-human-trail {
+  background: #24232b;
+  color: #f6f8f7;
+}
+
+.mz-cell.mz-path {
+  background: #f6f8f7;
+  color: #000000;
+}
+
+.mz-cell.mz-amber {
+  background: #f0a000;
+  color: #000000;
+}
+
+@media (max-width: 900px) {
+  .te-maze-grid-container {
+    height: 300px;
+  }
+}
+.te-live-complexity-strip {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-steel-gray);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 13px;
+  font-weight: 100;
+  color: var(--color-ink-black);
+}
